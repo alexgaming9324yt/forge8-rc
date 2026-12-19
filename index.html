@@ -157,7 +157,7 @@
     <section class="signup" id="batch-01">
       <h2>Batch 01 Waitlist</h2>
       <p class="sub" style="margin-bottom: 0;">
-        Signups send a Gmail alert via your Apps Script webhook once <code>https://script.google.com/macros/s/AKfycbw_AfzWtf6dObXWioj4NkCAvk19xGg9NHKFBg3qkllSpWh99_cU0rqHVJnvfVIqCfzcVA/exec</code> is set.
+        Signups send a Gmail alert via your Apps Script webhook once <code>APPS_SCRIPT_URL</code> is set.
       </p>
       <form class="row" onsubmit="handleWaitlist(event)">
         <input type="email" id="waitlist-email" required placeholder="you@example.com" />
@@ -207,7 +207,7 @@
   </dialog>
 
   <script>
-    const APPS_SCRIPT_URL = "PASTE_YOUR_WEB_APP_URL_HERE";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw_AfzWtf6dObXWioj4NkCAvk19xGg9NHKFBg3qkllSpWh99_cU0rqHVJnvfVIqCfzcVA/exec";
     const modal = document.getElementById("order-modal");
 
     function openOrder(tier) {
@@ -225,7 +225,7 @@
       existing.push(payload);
       localStorage.setItem("forge8_requests", JSON.stringify(existing));
 
-      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes("PASTE_YOUR_WEB_APP_URL_HERE")) {
+      if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith("https://script.google.com/")) {
         return { sent: false };
       }
 
@@ -234,64 +234,4 @@
         mode: "no-cors",
         body: JSON.stringify(payload)
       });
-      return { sent: true };
-    }
-
-    async function handleWaitlist(e) {
-      e.preventDefault();
-      const btn = document.getElementById("waitlist-btn");
-      const status = document.getElementById("waitlist-status");
-      const email = document.getElementById("waitlist-email").value.trim();
-
-      btn.disabled = true;
-      status.textContent = "Sending...";
-      try {
-        const res = await sendWebhook({
-          kind: "waitlist",
-          tier: "Batch 01 Waitlist",
-          email,
-          carrier: "n/a",
-          notes: "",
-          queuedAt: new Date().toISOString()
-        });
-        status.textContent = res.sent
-          ? "Sent to manual queue. Check Gmail for confirmation later."
-          : "Saved locally only—set APPS_SCRIPT_URL to enable Gmail alerts.";
-        if (res.sent) e.target.reset();
-      } catch (err) {
-        status.textContent = "Saved locally, but webhook send failed.";
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function submitOrder(e) {
-      e.preventDefault();
-      const btn = document.getElementById("order-btn");
-      const status = document.getElementById("order-status");
-      const payload = {
-        kind: "order",
-        tier: document.getElementById("order-tier").value,
-        email: document.getElementById("order-email").value.trim(),
-        carrier: document.getElementById("order-carrier").value,
-        notes: document.getElementById("order-notes").value.trim(),
-        queuedAt: new Date().toISOString()
-      };
-
-      btn.disabled = true;
-      status.textContent = "Sending...";
-      try {
-        const res = await sendWebhook(payload);
-        status.textContent = res.sent
-          ? "Request sent. Manual accept/decline and drop-off details may be delayed."
-          : "Saved in this browser only—set APPS_SCRIPT_URL to enable Gmail alerts.";
-        if (res.sent) e.target.reset();
-      } catch (err) {
-        status.textContent = "Saved locally, but webhook send failed.";
-      } finally {
-        btn.disabled = false;
-      }
-    }
-  </script>
-</body>
-</html>
+      return {
