@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORGE-8 RC — 1/8-Scale 2WD RWD PETG Platform</title>
+  <style>
+    :root {
+      --bg: #0e1013;
+      --panel: #16191f;
+      --panel-2: #1d2129;
+      --text: #eef1f4;
+      --muted: #9aa3b2;
+      --line: #2a303c;
+      --accent: #e56b2f;
+      --warn-bg: #2a1f14;
+      --warn-line: #8c5823;
+      --warn-text: #ffd699;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 800; letter-spacing: 0.08em; font-size: 1.15rem; }
+    .meta { color: var(--muted); font-size: 0.9rem; }
+    .hero { padding: 36px 0 24px; }
+    h1 { margin: 0 0 10px; font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.12; }
+    .sub { color: var(--muted); max-width: 68ch; margin: 0 0 20px; }
+    .notice {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn-text);
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+    }
+    h2 { margin: 34px 0 14px; font-size: 1.35rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    }
+    .slot {
+      aspect-ratio: 16 / 10;
+      border: 1px dashed var(--line);
+      border-radius: 7px;
+      background: var(--panel-2);
+      display: grid; place-items: center;
+      color: var(--muted); font-size: 0.85rem; text-align: center; padding: 8px;
+    }
+    .price { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+    ul { margin: 8px 0 0; padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    button, .btn {
+      cursor: pointer; border: 0; border-radius: 7px;
+      background: var(--accent); color: #111; font-weight: 700;
+      padding: 11px 14px; font-size: 0.95rem; text-decoration: none; text-align: center;
+    }
+    button.secondary { background: var(--panel-2); color: var(--text); border: 1px solid var(--line); }
+    .signup {
+      margin-top: 36px; background: var(--panel); border: 1px solid var(--line);
+      border-radius: 10px; padding: 20px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    input, select, textarea {
+      background: var(--panel-2); border: 1px solid var(--line); color: var(--text);
+      border-radius: 7px; padding: 10px 12px; font-size: 0.95rem;
+    }
+    input { flex: 1 1 240px; }
+    dialog {
+      background: var(--panel); color: var(--text); border: 1px solid var(--line);
+      border-radius: 10px; max-width: 460px; width: calc(100% - 28px); padding: 20px;
+    }
+    dialog::backdrop { background: rgba(0, 0, 0, 0.72); }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    footer { margin-top: 44px; color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--line); padding-top: 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">FORGE-8 RC</div>
+      <div class="meta">1/8-Scale 2WD RWD · PETG · Athens Solo Build</div>
+    </header>
+
+    <section class="hero">
+      <h1>Bolt-together 1/8 RWD basher platform.</h1>
+      <p class="sub">
+        Designed for PETG printing, sacrificial suspension geometry, and lean solo-maker runs.
+        Files, kits, and drop-off queues are managed manually.
+      </p>
+      <div class="notice" role="status">
+        <strong>Solo-operator heads-up:</strong> Receipts, order confirmations, and shipping labels can be
+        delayed while I am away from the desk, printing, or running errands.
+      </div>
+    </section>
+
+    <section id="kits">
+      <h2>Batch 01 Lineup</h2>
+      <div class="grid">
+        <article class="card">
+          <div>
+            <div class="slot">Photo slot: <code>assets/stl-bom.jpg</code></div>
+            <h3>STL + BOM Pack</h3>
+            <div class="price">€29</div>
+            <ul>
+              <li>Watertight PETG parts &amp; hardware list</li>
+              <li>Print orientation &amp; tolerance notes</li>
+              <li>Digital delivery after manual check</li>
+            </ul>
+          </div>
+          <button onclick="openOrder('STL + BOM Pack (€29)')">Request STL Pack</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="slot">Photo slot: <code>assets/base-kit.jpg</code></div>
+            <h3>Base Chassis Kit</h3>
+            <div class="price">€119</div>
+            <ul>
+              <li>PETG chassis, arms, and core mounts</li>
+              <li>Skroutz Last Mile locker drop-off eligible</li>
+              <li>ELTA / DHL fallback if parcel exceeds locker</li>
+            </ul>
+          </div>
+          <button onclick="openOrder('Base Chassis Kit (€119)')">Reserve Base Kit</button>
+        </article>
+
+        <article class="card">
+          <div>
+            <div class="slot">Photo slot: <code>assets/tuned-kit.jpg</code></div>
+            <h3>Custom / Creator-Tuned Edition</h3>
+            <div class="price">€169</div>
+            <ul>
+              <li>Batch-tuned geometry &amp; spare sacrificial arms</li>
+              <li>Priority bench queue (still manual approval)</li>
+              <li>Drop-off slip queued for Athens dispatch</li>
+            </ul>
+          </div>
+          <button onclick="openOrder('Custom / Creator-Tuned Edition (€169)')">Reserve Tuned Edition</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="signup" id="batch-01">
+      <h2>Batch 01 Waitlist</h2>
+      <p class="sub" style="margin-bottom: 0;">
+        Replace <code>ACTION_URL</code> below with a free Formspree or webhook endpoint so signups are stored.
+      </p>
+      <form class="row" onsubmit="handleWaitlist(event)">
+        <input type="email" id="waitlist-email" required placeholder="you@example.com" />
+        <button type="submit">Join Batch 01</button>
+      </form>
+      <div id="waitlist-status" class="meta" style="margin-top: 10px;"></div>
+    </section>
+
+    <footer>
+      FORGE-8 RC · GitHub Pages build · Manual AADE compliance outside this static page.
+    </footer>
+  </div>
+
+  <dialog id="order-modal">
+    <form method="dialog" onsubmit="submitOrder(event)">
+      <h3 style="margin-top: 0;">Manual Order Request</h3>
+      <div class="notice" style="margin-bottom: 12px;">
+        <strong>Delay notice:</strong> No automated checkout or instant receipt. I accept orders manually,
+        so confirmation and drop-off details may take time.
+      </div>
+      <div class="field">
+        <label for="order-tier">Tier</label>
+        <input id="order-tier" readonly />
+      </div>
+      <div class="field">
+        <label for="order-email">Your email</label>
+        <input id="order-email" type="email" required placeholder="rider@example.com" />
+      </div>
+      <div class="field">
+        <label for="order-carrier">Preferred drop-off / fallback</label>
+        <select id="order-carrier">
+          <option value="skroutz_last_mile">Skroutz Last Mile / Locker</option>
+          <option value="elta_fallback">ELTA (fallback)</option>
+          <option value="dhl_fallback">DHL (fallback)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="order-notes">Locker / address notes</label>
+        <textarea id="order-notes" rows="2" placeholder="Optional locker code or notes"></textarea>
+      </div>
+      <div class="row">
+        <button type="submit">Save Request Locally</button>
+        <button type="button" class="secondary" onclick="closeOrder()">Cancel</button>
+      </div>
+      <div id="order-status" class="meta" style="margin-top: 10px;"></div>
+    </form>
+  </dialog>
+
+  <script>
+    const modal = document.getElementById('order-modal');
+    function openOrder(tier) {
+      document.getElementById('order-tier').value = tier;
+      document.getElementById('order-status').textContent = '';
+      modal.showModal();
+    }
+    function closeOrder() { modal.close(); }
+    function handleWaitlist(e) {
+      e.preventDefault();
+      const email = document.getElementById('waitlist-email').value.trim();
+      document.getElementById('waitlist-status').textContent =
+        'Not wired to a backend yet—connect a form endpoint to capture ' + email + '.';
+    }
+    function submitOrder(e) {
+      e.preventDefault();
+      const payload = {
+        tier: document.getElementById('order-tier').value,
+        email: document.getElementById('order-email').value.trim(),
+        carrier: document.getElementById('order-carrier').value,
+        notes: document.getElementById('order-notes').value.trim(),
+        queuedAt: new Date().toISOString()
+      };
+      const existing = JSON.parse(localStorage.getItem('forge8_requests') || '[]');
+      existing.push(payload);
+      localStorage.setItem('forge8_requests', JSON.stringify(existing));
+      document.getElementById('order-status').textContent =
+        'Saved in this browser only. Await manual confirmation.';
+    }
+  </script>
+</body>
+</html>
